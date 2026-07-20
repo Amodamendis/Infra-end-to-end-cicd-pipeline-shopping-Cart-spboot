@@ -36,7 +36,7 @@ inputs = {
   instance_type = "t3.small"
   
   # INSERT YOUR REAL UBUNTU AMI HERE
-  image_id      = "ami-YOUR_REAL_AMI_ID_HERE" 
+  image_id      = "ami-0df7a207adb9748c7"
 
   create_iam_instance_profile = false
   iam_instance_profile_name   = dependency.iam_roles.outputs.iam_instance_profile_name
