@@ -21,6 +21,7 @@ inputs = {
   # Attach AWS managed policies for SSM (Session Manager) and Docker image pushes
   custom_role_policy_arns = [
     "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
-    "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
+    "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser",
+    "arn:aws:iam::aws:policy/AWSCodeArtifactAdminAccess"
   ]
 }
