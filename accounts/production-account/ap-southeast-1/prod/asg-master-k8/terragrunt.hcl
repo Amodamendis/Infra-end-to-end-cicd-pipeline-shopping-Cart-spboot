@@ -30,8 +30,14 @@ inputs = {
   # PLACED IN PUBLIC SUBNETS
   vpc_zone_identifier       = dependency.vpc.outputs.public_subnets
   
-  # FORCES A PUBLIC IP ADDRESS FOR DIRECT ACCESS
-  associate_public_ip_address = true
+  network_interfaces = [
+    {
+      delete_on_termination       = true
+      device_index                = 0
+      associate_public_ip_address = true
+      security_groups             = [dependency.security_groups.outputs.security_group_id]
+    }
+  ]
 
   instance_type = "t3.small"
   
@@ -41,7 +47,6 @@ inputs = {
   create_iam_instance_profile = false
   iam_instance_profile_name   = dependency.iam_roles.outputs.iam_instance_profile_name
 
-  security_groups = [dependency.security_groups.outputs.security_group_id]
 
   block_device_mappings = [
     {
