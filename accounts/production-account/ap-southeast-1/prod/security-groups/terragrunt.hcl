@@ -19,6 +19,13 @@ inputs = {
 
   # Open rules to 0.0.0.0/0 (Internet) as requested. 
   ingress_with_cidr_blocks = [
+
+    {
+      rule        = "all-all"
+      description = "Allow all internal VPC traffic"
+      cidr_blocks = dependency.vpc.outputs.vpc_cidr_block
+    },
+    
     { 
         from_port   = 22, 
         to_port     = 22, 
