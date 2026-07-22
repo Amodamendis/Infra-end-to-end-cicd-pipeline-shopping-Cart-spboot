@@ -26,7 +26,7 @@ inputs = {
   desired_capacity          = 1
   vpc_zone_identifier       = dependency.vpc.outputs.public_subnets
   
-  image_id                  = "ami-0df7a207adb9748c7" 
+  image_id                  = "ami-0c7215ae7777aea29"
   instance_type             = "t3.small"
   
   create_iam_instance_profile = false

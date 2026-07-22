@@ -19,27 +19,26 @@ dependency "iam" {
 }
 
 inputs = {
-  name = "shopping-cart-jenkins-asg" # (Keep as "shopping-cart-nexus-asg" in the Nexus file)
-
+  name = "shopping-cart-jenkins-asg"
   min_size                  = 1
   max_size                  = 1
   desired_capacity          = 1
   vpc_zone_identifier       = dependency.vpc.outputs.public_subnets
   
-  image_id                  = "ami-0df7a207adb9748c7" 
+  # UPDATED: Using your new Jenkins backup AMI
+  image_id                  = "ami-0031352e9369454b6" 
   instance_type             = "t3.small"
   
   create_iam_instance_profile = false
   iam_instance_profile_name   = dependency.iam.outputs.iam_instance_profile_name
   
-  
-  # Network Interfaces block forces a Public IP so SSM can reach the internet
   network_interfaces = [
     {
       delete_on_termination       = true
       device_index                = 0
       associate_public_ip_address = true
       security_groups             = [dependency.sg.outputs.security_group_id]
+      
     }
   ]
 
@@ -55,7 +54,6 @@ inputs = {
     }
   ]
 
-  # Startup script to ensure the SSM Agent is installed and running
   user_data = base64encode(<<-EOF
     #!/bin/bash
     sudo snap install amazon-ssm-agent --classic
